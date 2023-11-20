@@ -22,7 +22,7 @@ assert CACHE_DIR, "HUGGINGFACE_HUB_CACHE environment variable not set"
 
 
 @click.command()
-@click.option("--framework", help="Framework to use, must be 'hf-tgi' or 'transformers.")
+@click.option("--framework", help="LLM API to call. Must be one of 'transformers', 'hf-tgi', 'vllm'.")
 @click.option("--fetch-new-models", default=False, help="Fetch latest HF-Hub models.")
 @click.option("--limit", default=100, type=int, help="Limit the number of models fetched.")
 @click.option(
@@ -47,14 +47,16 @@ def main(
 
     # Gather models to run
     model_names = get_models_to_run(fetch_new_models)
+    print(f"Fetched {len(model_names)} models")
     valid_models = filter_model_size(model_names, max_size_billion * 1_000)
+    print(f"Filtered down to {len(valid_models)} models")
 
-    # valid_models = [
-    #     # "facebook/opt-125m",
-    #     # "TheBloke/Llama-2-7B-Chat-GPTQ",
-    #     # "EleutherAI/pythia-160m",
-    #     "TheBloke/Llama-2-7B-Chat-AWQ",
-    # ]
+    valid_models = [
+        "facebook/opt-125m",
+        # "TheBloke/Llama-2-7B-Chat-GPTQ",
+        # "EleutherAI/pythia-160m",
+        # "TheBloke/Llama-2-7B-Chat-AWQ",
+    ]
 
     # Run benchmarks
     bench_all_models(framework, valid_models, model_status, limit, run_always)
