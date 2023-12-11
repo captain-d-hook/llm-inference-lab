@@ -5,6 +5,7 @@ from datetime import datetime
 from llm_bench_api.config import CloudConfig
 from openai import OpenAI
 
+
 logger = logging.getLogger(__name__)
 
 
